@@ -1,65 +1,109 @@
-import Image from "next/image";
+"use client";
+
+import { useMemo, useState } from "react";
 
 export default function Home() {
+  const [problemId, setProblemId] = useState("1000");
+
+  const previewUrl = useMemo(() => {
+    const safe = encodeURIComponent(problemId.trim() || "1000");
+    return `/api/banner/${safe}.svg?w=900&h=220&tags=8&embed=1`;
+  }, [problemId]);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
+    <main
+      style={{
+        minHeight: "100vh",
+        padding: 24,
+        background: "#0b0d10",
+        color: "#e8eaed",
+        fontFamily:
+          "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple SD Gothic Neo, Noto Sans KR, 'Malgun Gothic'",
+      }}
+    >
+      <div style={{ maxWidth: 980, margin: "0 auto" }}>
+        <h1 style={{ fontSize: 22, fontWeight: 800, marginBottom: 14 }}>
+          백준 문제 배너 SVG 생성기
+        </h1>
+
+        <div
+          style={{
+            display: "flex",
+            gap: 12,
+            alignItems: "center",
+            marginBottom: 16,
+          }}
+        >
+          <label style={{ fontWeight: 700, opacity: 0.9 }}>문제 번호</label>
+          <input
+            value={problemId}
+            onChange={(e) => setProblemId(e.target.value)}
+            placeholder="예: 1000"
+            style={{
+              width: 180,
+              padding: "10px 12px",
+              borderRadius: 10,
+              border: "1px solid rgba(255,255,255,0.14)",
+              background: "rgba(255,255,255,0.06)",
+              color: "#e8eaed",
+              outline: "none",
+            }}
+          />
           <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+            href={previewUrl}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noreferrer"
+            style={{
+              marginLeft: "auto",
+              padding: "10px 12px",
+              borderRadius: 10,
+              background: "rgba(255,255,255,0.10)",
+              border: "1px solid rgba(255,255,255,0.14)",
+              color: "#e8eaed",
+              textDecoration: "none",
+              fontWeight: 800,
+            }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
+            SVG 새 탭으로 열기
           </a>
         </div>
-      </main>
-    </div>
+
+        <div
+          style={{
+            borderRadius: 18,
+            padding: 14,
+            border: "1px solid rgba(255,255,255,0.10)",
+            background: "rgba(255,255,255,0.04)",
+          }}
+        >
+          <img
+            src={previewUrl}
+            alt={`BOJ ${problemId}`}
+            style={{
+              width: "100%",
+              height: "auto",
+              display: "block",
+              borderRadius: 16,
+            }}
+          />
+        </div>
+
+        <pre
+          style={{
+            marginTop: 10,
+            padding: 14,
+            borderRadius: 14,
+            background: "rgba(0,0,0,0.35)",
+            border: "1px solid rgba(255,255,255,0.10)",
+            overflowX: "auto",
+            color: "#d7dbe0",
+          }}
+        >{`예시)
+http://localhost:3000/api/banner/${problemId}.svg?w=900&h=220&tags=8&embed=1
+
+README.md:
+![BOJ ${problemId}](http://localhost:3000/api/banner/${problemId}.svg?w=900&h=220&tags=8&embed=1)`}</pre>
+      </div>
+    </main>
   );
 }
