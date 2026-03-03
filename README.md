@@ -1,3 +1,15 @@
+백준 문제 정보를 배너 이미지로 표시할 수 있는 프로젝트입니다.
+
+### 사용 예시
+
+![BOJ 1000](https://boj-banner-maker.vercel.app/api/banner/1000.svg?w=1200&h=200&tags=18&theme=auto&lang=ko)
+
+```markdown
+![BOJ 1000](https://boj-banner-maker.vercel.app/api/banner/1000.svg?w=1200&h=200&tags=18&theme=auto&lang=ko)
+```
+
+---
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
