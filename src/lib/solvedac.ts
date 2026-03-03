@@ -12,10 +12,16 @@ export type SolvedAcTag = {
   displayNames: SolvedAcTagDisplayName[];
 };
 
+export type SolvedAcProblemTitle = {
+  language: string;
+  title: string;
+};
+
 export type SolvedAcProblem = {
   problemId: number;
   titleKo: string;
-  level: number; // 0 ~ 30 (보통)
+  titles?: SolvedAcProblemTitle[];
+  level: number;
   tags: SolvedAcTag[];
 };
 
@@ -23,7 +29,7 @@ export async function fetchSolvedAcProblem(problemId: number): Promise<SolvedAcP
   const url = `https://solved.ac/api/v3/problem/show?problemId=${problemId}`;
   const res = await fetch(url, {
     headers: { Accept: "application/json" },
-    next: { revalidate: 60 * 60 }, // 1시간
+    next: { revalidate: 60 * 60 },
   });
 
   if (!res.ok) {
